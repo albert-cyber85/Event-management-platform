@@ -1,0 +1,3163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eventra — Event Management Platform</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root{
+    --primary:#315CF5;
+    --primary2:#6948F5;
+    --dark:#10152B;
+    --text:#17203A;
+    --muted:#737B91;
+    --light:#F5F7FC;
+    --white:#ffffff;
+    --border:#E6E9F2;
+    --success:#20B26B;
+    --danger:#E5484D;
+    --shadow:0 10px 35px rgba(25,35,70,.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"DM Sans",sans-serif;
+    background:var(--light);
+    color:var(--text);
+}
+
+button,
+input,
+select{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    height:76px;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(15px);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 6%;
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    border-bottom:1px solid var(--border);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:"Plus Jakarta Sans";
+    font-size:21px;
+    font-weight:800;
+}
+
+.logo-icon{
+    width:34px;
+    height:34px;
+    border-radius:10px;
+    background:linear-gradient(135deg,var(--primary),var(--primary2));
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.logo span{
+    color:var(--primary);
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:28px;
+    list-style:none;
+}
+
+.nav-links button{
+    border:0;
+    background:none;
+    color:#596176;
+    font-size:14px;
+    font-weight:600;
+}
+
+.nav-links button:hover{
+    color:var(--primary);
+}
+
+.nav-actions{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.nav-login{
+    border:0;
+    background:none;
+    padding:10px 15px;
+    font-weight:600;
+}
+
+.nav-start{
+    background:var(--primary);
+    color:white;
+    border:0;
+    padding:11px 19px;
+    border-radius:9px;
+    font-weight:700;
+}
+
+.profile-button{
+    display:none;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    border:0;
+    background:linear-gradient(135deg,var(--primary),var(--primary2));
+    color:white;
+    font-weight:700;
+}
+
+.menu{
+    display:none;
+    font-size:25px;
+}
+
+/* ================= PAGE SYSTEM ================= */
+
+.page{
+    display:none;
+    min-height:100vh;
+    padding-top:76px;
+}
+
+.page.active{
+    display:block;
+    animation:fadeIn .35s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(8px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ================= BUTTONS ================= */
+
+.btn{
+    border:0;
+    border-radius:9px;
+    padding:13px 21px;
+    font-weight:700;
+    font-size:14px;
+    transition:.2s;
+}
+
+.btn-primary{
+    background:linear-gradient(135deg,var(--primary),var(--primary2));
+    color:white;
+}
+
+.btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(49,92,245,.25);
+}
+
+.btn-outline{
+    background:white;
+    border:1px solid var(--border);
+    color:var(--text);
+}
+
+.btn-outline:hover{
+    border-color:var(--primary);
+    color:var(--primary);
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:calc(100vh - 76px);
+    padding:70px 6%;
+    display:flex;
+    align-items:center;
+    gap:50px;
+    background:
+        radial-gradient(circle at 80% 25%,rgba(99,78,245,.15),transparent 35%),
+        linear-gradient(135deg,#F8FAFF,#EEF2FF);
+}
+
+.hero-content{
+    flex:1;
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:8px 13px;
+    background:#E9EEFF;
+    color:var(--primary);
+    border-radius:30px;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:22px;
+}
+
+.hero h1{
+    font-family:"Plus Jakarta Sans";
+    font-size:clamp(42px,5.8vw,72px);
+    line-height:1.05;
+    letter-spacing:-2.5px;
+    margin-bottom:25px;
+}
+
+.hero h1 span{
+    color:var(--primary);
+}
+
+.hero-text{
+    max-width:600px;
+    color:var(--muted);
+    line-height:1.8;
+    font-size:16px;
+    margin-bottom:30px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.hero-users{
+    display:flex;
+    align-items:center;
+    margin-top:30px;
+    gap:12px;
+}
+
+.avatars{
+    display:flex;
+}
+
+.avatar{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    border:3px solid white;
+    background:linear-gradient(135deg,#777,#ddd);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:11px;
+    font-weight:bold;
+    margin-left:-8px;
+}
+
+.avatar:first-child{
+    margin-left:0;
+}
+
+.hero-users span{
+    color:var(--muted);
+    font-size:12px;
+}
+
+.hero-image{
+    flex:1;
+    min-height:500px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.event-showcase{
+    width:min(550px,100%);
+    height:450px;
+    border-radius:25px;
+    overflow:hidden;
+    position:relative;
+    background:
+        linear-gradient(135deg,rgba(35,61,155,.25),rgba(111,61,213,.4)),
+        url("https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80")
+        center/cover;
+    box-shadow:0 30px 60px rgba(30,45,100,.2);
+}
+
+.showcase-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(transparent 30%,rgba(8,14,40,.8));
+}
+
+.showcase-info{
+    position:absolute;
+    bottom:30px;
+    left:30px;
+    color:white;
+}
+
+.showcase-info small{
+    background:var(--primary);
+    padding:6px 10px;
+    border-radius:5px;
+}
+
+.showcase-info h2{
+    font-family:"Plus Jakarta Sans";
+    margin-top:14px;
+    font-size:29px;
+}
+
+.showcase-info p{
+    margin-top:8px;
+    color:#dce2ff;
+}
+
+/* ================= SECTIONS ================= */
+
+.section{
+    padding:85px 6%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.section-title h2{
+    font-family:"Plus Jakarta Sans";
+    font-size:38px;
+    margin-bottom:12px;
+}
+
+.section-title p{
+    color:var(--muted);
+}
+
+/* ================= FEATURES ================= */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.feature{
+    background:white;
+    padding:28px;
+    border-radius:15px;
+    border:1px solid var(--border);
+    transition:.25s;
+}
+
+.feature:hover{
+    transform:translateY(-5px);
+    box-shadow:var(--shadow);
+}
+
+.feature-icon{
+    width:48px;
+    height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:12px;
+    background:#EEF2FF;
+    color:var(--primary);
+    font-size:23px;
+    margin-bottom:20px;
+}
+
+.feature h3{
+    margin-bottom:10px;
+}
+
+.feature p{
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.7;
+}
+
+/* ================= EVENT CARDS ================= */
+
+.events-section{
+    padding:60px 6%;
+}
+
+.search-row{
+    display:flex;
+    gap:12px;
+    margin-bottom:30px;
+}
+
+.search-box{
+    flex:1;
+    padding:15px 18px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:10px;
+    outline:none;
+    font-size:14px;
+}
+
+.search-box:focus{
+    border-color:var(--primary);
+}
+
+.category{
+    padding:0 18px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:white;
+}
+
+.events-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.event-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    transition:.25s;
+}
+
+.event-card:hover{
+    transform:translateY(-5px);
+    box-shadow:var(--shadow);
+}
+
+.event-image{
+    height:210px;
+    position:relative;
+    background-size:cover;
+    background-position:center;
+}
+
+.event-tag{
+    position:absolute;
+    left:15px;
+    top:15px;
+    background:white;
+    color:var(--primary);
+    padding:6px 10px;
+    border-radius:6px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.favorite{
+    position:absolute;
+    right:15px;
+    top:15px;
+    width:35px;
+    height:35px;
+    border:0;
+    border-radius:50%;
+    background:white;
+    font-size:17px;
+}
+
+.favorite.active{
+    color:#ef476f;
+}
+
+.event-body{
+    padding:20px;
+}
+
+.event-date{
+    color:var(--primary);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.5px;
+}
+
+.event-body h3{
+    font-family:"Plus Jakarta Sans";
+    margin:9px 0;
+    font-size:19px;
+}
+
+.event-body p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.6;
+}
+
+.event-footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:18px;
+}
+
+.event-price{
+    font-weight:800;
+    color:var(--primary);
+}
+
+/* ================= PAGE HEADER ================= */
+
+.page-header{
+    padding:70px 6%;
+    background:linear-gradient(135deg,#121A3B,#273B8F);
+    color:white;
+}
+
+.page-header h1{
+    font-family:"Plus Jakarta Sans";
+    font-size:48px;
+    margin-bottom:12px;
+}
+
+.page-header p{
+    color:#C9D2FF;
+}
+
+/* ================= DETAILS ================= */
+
+.details-layout{
+    padding:60px 6%;
+    display:grid;
+    grid-template-columns:1.8fr 1fr;
+    gap:25px;
+}
+
+.details-main,
+.register-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:30px;
+}
+
+.details-main h2{
+    font-family:"Plus Jakarta Sans";
+    font-size:32px;
+    margin-bottom:15px;
+}
+
+.details-main > p{
+    color:var(--muted);
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.event-meta{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.meta{
+    padding:17px;
+    background:#F7F8FC;
+    border-radius:10px;
+}
+
+.meta span{
+    display:block;
+    color:var(--muted);
+    font-size:12px;
+    margin-top:5px;
+}
+
+.register-card h2{
+    font-family:"Plus Jakarta Sans";
+    margin-bottom:22px;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+.form-group label{
+    display:block;
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:7px;
+}
+
+.form-control{
+    width:100%;
+    padding:13px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    outline:none;
+    background:white;
+}
+
+.form-control:focus{
+    border-color:var(--primary);
+}
+
+.register-card .btn{
+    width:100%;
+    margin-top:5px;
+}
+
+/* ================= AUTH ================= */
+
+.auth-page{
+    min-height:calc(100vh - 76px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:60px 20px;
+    background:
+        radial-gradient(circle at 20% 20%,rgba(49,92,245,.12),transparent 30%),
+        #F6F8FC;
+}
+
+.auth-box{
+    width:430px;
+    max-width:100%;
+    background:white;
+    padding:38px;
+    border:1px solid var(--border);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+}
+
+.auth-logo{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.auth-logo .logo{
+    justify-content:center;
+}
+
+.auth-box h1{
+    text-align:center;
+    font-family:"Plus Jakarta Sans";
+    font-size:27px;
+    margin-bottom:8px;
+}
+
+.auth-subtitle{
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:25px;
+}
+
+.auth-switch{
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    margin-top:20px;
+}
+
+.auth-switch button{
+    border:0;
+    background:none;
+    color:var(--primary);
+    font-weight:700;
+}
+
+/* ================= TICKET ================= */
+
+.ticket-container{
+    padding:70px 6%;
+    display:flex;
+    justify-content:center;
+}
+
+.ticket{
+    width:650px;
+    max-width:100%;
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    border:1px solid var(--border);
+}
+
+.ticket-top{
+    padding:25px 30px;
+    background:linear-gradient(135deg,var(--primary),var(--primary2));
+    color:white;
+    display:flex;
+    justify-content:space-between;
+}
+
+.ticket-brand{
+    font-family:"Plus Jakarta Sans";
+    font-weight:800;
+}
+
+.ticket-status{
+    background:rgba(255,255,255,.2);
+    padding:6px 10px;
+    border-radius:20px;
+    font-size:11px;
+}
+
+.ticket-body{
+    padding:30px;
+}
+
+.ticket-body h2{
+    font-family:"Plus Jakarta Sans";
+    font-size:28px;
+    margin-bottom:25px;
+}
+
+.ticket-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.ticket-detail small{
+    color:var(--muted);
+    display:block;
+    margin-bottom:5px;
+}
+
+.qr{
+    width:180px;
+    height:180px;
+    margin:30px auto;
+    background:
+        linear-gradient(90deg,#111 10px,transparent 10px) 0 0/28px 28px,
+        linear-gradient(#111 10px,transparent 10px) 0 0/28px 28px,
+        white;
+    border:10px solid white;
+    box-shadow:0 0 0 1px #ddd;
+}
+
+.ticket-note{
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* ================= DASHBOARD ================= */
+
+.dashboard{
+    padding:55px 6%;
+}
+
+.dashboard-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:30px;
+}
+
+.dashboard-top h2{
+    font-family:"Plus Jakarta Sans";
+    font-size:30px;
+}
+
+.dashboard-cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.d-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:22px;
+}
+
+.d-card small{
+    color:var(--muted);
+}
+
+.d-card strong{
+    display:block;
+    font-family:"Plus Jakarta Sans";
+    font-size:29px;
+    margin-top:8px;
+}
+
+.d-card.primary-card{
+    background:linear-gradient(135deg,var(--primary),var(--primary2));
+    color:white;
+}
+
+.d-card.primary-card small{
+    color:#DCE4FF;
+}
+
+.dashboard-content{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+}
+
+.dashboard-panel{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:25px;
+}
+
+.dashboard-panel h3{
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:14px 8px;
+    border-bottom:1px solid var(--border);
+    text-align:left;
+    font-size:13px;
+}
+
+th{
+    color:var(--muted);
+    font-size:11px;
+}
+
+.status{
+    color:var(--success);
+    font-weight:700;
+}
+
+.progress{
+    height:8px;
+    background:#EEF0F6;
+    border-radius:20px;
+    overflow:hidden;
+    margin:15px 0;
+}
+
+.progress-bar{
+    height:100%;
+    width:78%;
+    background:linear-gradient(90deg,var(--primary),var(--primary2));
+}
+
+/* ================= CHECK IN ================= */
+
+.checkin{
+    padding:60px 6%;
+    display:flex;
+    justify-content:center;
+}
+
+.checkin-box{
+    width:550px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:35px;
+    text-align:center;
+    box-shadow:var(--shadow);
+}
+
+.scanner{
+    height:280px;
+    border:2px dashed var(--primary);
+    border-radius:15px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    margin:25px 0;
+    background:#F8F9FF;
+}
+
+.scanner-icon{
+    font-size:70px;
+    margin-bottom:15px;
+}
+
+.checkin-result{
+    display:none;
+    background:#E9FAF2;
+    color:#118A53;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+/* ================= PROFILE ================= */
+
+.profile{
+    padding:60px 6%;
+    max-width:850px;
+    margin:auto;
+}
+
+.profile-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:35px;
+}
+
+.profile-header{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding-bottom:25px;
+    border-bottom:1px solid var(--border);
+    margin-bottom:25px;
+}
+
+.profile-avatar{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--primary),var(--primary2));
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:25px;
+    font-weight:800;
+}
+
+/* ================= TOAST ================= */
+
+.toast{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:#10152B;
+    color:white;
+    padding:15px 20px;
+    border-radius:10px;
+    box-shadow:var(--shadow);
+    transform:translateY(120px);
+    opacity:0;
+    transition:.3s;
+    z-index:5000;
+}
+
+.toast.show{
+    transform:translateY(0);
+    opacity:1;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    padding:55px 6%;
+    background:#10152B;
+    color:white;
+    text-align:center;
+}
+
+footer h2{
+    font-family:"Plus Jakarta Sans";
+    margin-bottom:10px;
+}
+
+footer p{
+    color:#8991AA;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1000px){
+
+    .features{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .events-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .dashboard-cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .dashboard-content{
+        grid-template-columns:1fr;
+    }
+
+    .hero-image{
+        min-height:400px;
+    }
+}
+
+@media(max-width:800px){
+
+    .nav-links{
+        display:none;
+        position:absolute;
+        top:76px;
+        left:0;
+        width:100%;
+        background:white;
+        padding:25px;
+        flex-direction:column;
+        border-bottom:1px solid var(--border);
+    }
+
+    .nav-links.show{
+        display:flex;
+    }
+
+    .nav-actions{
+        display:none;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero-content{
+        width:100%;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+    }
+
+    .hero-users{
+        justify-content:center;
+    }
+
+    .hero-image{
+        width:100%;
+    }
+
+    .details-layout{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:600px){
+
+    .hero{
+        padding:55px 5%;
+    }
+
+    .hero h1{
+        font-size:42px;
+        letter-spacing:-1.5px;
+    }
+
+    .event-showcase{
+        height:350px;
+    }
+
+    .features,
+    .events-grid,
+    .dashboard-cards{
+        grid-template-columns:1fr;
+    }
+
+    .section,
+    .events-section,
+    .dashboard,
+    .details-layout{
+        padding-left:5%;
+        padding-right:5%;
+    }
+
+    .page-header{
+        padding:55px 5%;
+    }
+
+    .page-header h1{
+        font-size:37px;
+    }
+
+    .event-meta,
+    .ticket-grid{
+        grid-template-columns:1fr;
+    }
+
+    .search-row{
+        flex-direction:column;
+    }
+
+    .category{
+        padding:14px;
+    }
+
+    .dashboard-top{
+        align-items:flex-start;
+        flex-direction:column;
+        gap:15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+NAVIGATION
+===================================================== -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        <div class="logo-icon">▣</div>
+        Event<span>ra</span>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+
+        <li>
+            <button onclick="showPage('home')">
+                Home
+            </button>
+        </li>
+
+        <li>
+            <button onclick="showPage('events')">
+                Events
+            </button>
+        </li>
+
+        <li>
+            <button onclick="showPage('dashboard')">
+                Dashboard
+            </button>
+        </li>
+
+        <li>
+            <button onclick="showPage('ticket')">
+                My Tickets
+            </button>
+        </li>
+
+        <li>
+            <button onclick="showPage('checkin')">
+                Check-In
+            </button>
+        </li>
+
+    </ul>
+
+    <div class="nav-actions">
+
+        <button
+            class="nav-login"
+            id="navLogin"
+            onclick="showPage('login')">
+            Login
+        </button>
+
+        <button
+            class="nav-start"
+            id="navStart"
+            onclick="showPage('register')">
+            Get Started
+        </button>
+
+        <button
+            class="profile-button"
+            id="profileButton"
+            onclick="showPage('profile')">
+            U
+        </button>
+
+    </div>
+
+    <div
+        class="menu"
+        onclick="toggleMenu()">
+        ☰
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+HOME PAGE
+===================================================== -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                ✦ The smarter way to manage events
+            </div>
+
+            <h1>
+                Plan, Manage &
+                <span>Experience</span>
+                Events Like Never Before
+            </h1>
+
+            <p class="hero-text">
+                Eventra is an all-in-one event management
+                platform that makes discovering events,
+                registering attendees, issuing tickets and
+                checking guests in incredibly simple.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button
+                    class="btn btn-primary"
+                    onclick="showPage('events')">
+                    Explore Events →
+                </button>
+
+                <button
+                    class="btn btn-outline"
+                    onclick="showPage('dashboard')">
+                    Create Event
+                </button>
+
+            </div>
+
+            <div class="hero-users">
+
+                <div class="avatars">
+
+                    <div class="avatar">A</div>
+                    <div class="avatar">J</div>
+                    <div class="avatar">M</div>
+                    <div class="avatar">S</div>
+                    <div class="avatar">+</div>
+
+                </div>
+
+                <span>
+                    Trusted by 10,000+ event organizers
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-image">
+
+            <div class="event-showcase">
+
+                <div class="showcase-overlay"></div>
+
+                <div class="showcase-info">
+
+                    <small>
+                        FEATURED EVENT
+                    </small>
+
+                    <h2>
+                        Global Tech Summit
+                    </h2>
+
+                    <p>
+                        June 20–21, 2026 • San Francisco
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="section">
+
+        <div class="section-title">
+
+            <h2>
+                Why Choose Eventra?
+            </h2>
+
+            <p>
+                Everything you need to deliver an amazing
+                event experience.
+            </p>
+
+        </div>
+
+
+        <div class="features">
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    📝
+                </div>
+
+                <h3>
+                    Easy Registration
+                </h3>
+
+                <p>
+                    Create simple registration experiences
+                    that let attendees reserve their seats
+                    in seconds.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🎟️
+                </div>
+
+                <h3>
+                    Digital Tickets
+                </h3>
+
+                <p>
+                    Automatically provide attendees with
+                    beautiful digital tickets.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    📱
+                </div>
+
+                <h3>
+                    Seamless Check-In
+                </h3>
+
+                <p>
+                    Quickly verify attendees at the entrance
+                    without long queues.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    📊
+                </div>
+
+                <h3>
+                    Live Analytics
+                </h3>
+
+                <p>
+                    Track registrations, attendance and
+                    event performance from your dashboard.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+
+        <h2>Eventra</h2>
+
+        <p>
+            Making every event experience simpler.
+        </p>
+
+    </footer>
+
+</section>
+
+
+<!-- =====================================================
+EVENTS PAGE
+===================================================== -->
+
+<section id="events" class="page">
+
+    <div class="page-header">
+
+        <h1>
+            Discover Amazing Events
+        </h1>
+
+        <p>
+            Find events that match your interests.
+        </p>
+
+    </div>
+
+
+    <div class="events-section">
+
+        <div class="search-row">
+
+            <input
+                id="eventSearch"
+                class="search-box"
+                placeholder="Search events, categories or locations..."
+                onkeyup="searchEvents()">
+
+            <select
+                class="category"
+                onchange="filterCategory(this.value)">
+
+                <option value="all">
+                    All Categories
+                </option>
+
+                <option value="technology">
+                    Technology
+                </option>
+
+                <option value="music">
+                    Music
+                </option>
+
+                <option value="business">
+                    Business
+                </option>
+
+                <option value="art">
+                    Art
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div
+            class="events-grid"
+            id="eventsGrid">
+
+
+            <!-- EVENT 1 -->
+
+            <div
+                class="event-card"
+                data-category="technology">
+
+                <div
+                    class="event-image"
+                    style="background-image:url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80')">
+
+                    <span class="event-tag">
+                        Technology
+                    </span>
+
+                    <button
+                        class="favorite"
+                        onclick="favoriteEvent(this)">
+                        ♡
+                    </button>
+
+                </div>
+
+                <div class="event-body">
+
+                    <div class="event-date">
+                        JUN 25, 2026
+                    </div>
+
+                    <h3>
+                        AI & Future Tech Conference
+                    </h3>
+
+                    <p>
+                        Explore artificial intelligence,
+                        robotics and the technologies
+                        shaping tomorrow.
+                    </p>
+
+                    <div class="event-footer">
+
+                        <span>
+                            📍 Boston, USA
+                        </span>
+
+                        <span class="event-price">
+                            $199
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="btn btn-primary"
+                        style="width:100%;margin-top:18px"
+                        onclick="openEvent(
+                            'AI & Future Tech Conference',
+                            'June 25, 2026',
+                            'Boston, USA',
+                            '$199'
+                        )">
+
+                        View Event
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- EVENT 2 -->
+
+            <div
+                class="event-card"
+                data-category="music">
+
+                <div
+                    class="event-image"
+                    style="background-image:url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=80')">
+
+                    <span class="event-tag">
+                        Music
+                    </span>
+
+                    <button
+                        class="favorite"
+                        onclick="favoriteEvent(this)">
+                        ♡
+                    </button>
+
+                </div>
+
+                <div class="event-body">
+
+                    <div class="event-date">
+                        JUL 12, 2026
+                    </div>
+
+                    <h3>
+                        Electronic Dance Festival
+                    </h3>
+
+                    <p>
+                        Experience an unforgettable night
+                        filled with music and energy.
+                    </p>
+
+                    <div class="event-footer">
+
+                        <span>
+                            📍 Las Vegas, USA
+                        </span>
+
+                        <span class="event-price">
+                            $159
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="btn btn-primary"
+                        style="width:100%;margin-top:18px"
+                        onclick="openEvent(
+                            'Electronic Dance Festival',
+                            'July 12, 2026',
+                            'Las Vegas, USA',
+                            '$159'
+                        )">
+
+                        View Event
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- EVENT 3 -->
+
+            <div
+                class="event-card"
+                data-category="business">
+
+                <div
+                    class="event-image"
+                    style="background-image:url('https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80')">
+
+                    <span class="event-tag">
+                        Business
+                    </span>
+
+                    <button
+                        class="favorite"
+                        onclick="favoriteEvent(this)">
+                        ♡
+                    </button>
+
+                </div>
+
+                <div class="event-body">
+
+                    <div class="event-date">
+                        AUG 02, 2026
+                    </div>
+
+                    <h3>
+                        Entrepreneur Summit 2026
+                    </h3>
+
+                    <p>
+                        Connect with founders, investors
+                        and business leaders.
+                    </p>
+
+                    <div class="event-footer">
+
+                        <span>
+                            📍 New York, USA
+                        </span>
+
+                        <span class="event-price">
+                            $299
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="btn btn-primary"
+                        style="width:100%;margin-top:18px"
+                        onclick="openEvent(
+                            'Entrepreneur Summit 2026',
+                            'August 02, 2026',
+                            'New York, USA',
+                            '$299'
+                        )">
+
+                        View Event
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- EVENT 4 -->
+
+            <div
+                class="event-card"
+                data-category="art">
+
+                <div
+                    class="event-image"
+                    style="background-image:url('https://images.unsplash.com/photo-1561839561-b13bcfe95249?auto=format&fit=crop&w=900&q=80')">
+
+                    <span class="event-tag">
+                        Art
+                    </span>
+
+                    <button
+                        class="favorite"
+                        onclick="favoriteEvent(this)">
+                        ♡
+                    </button>
+
+                </div>
+
+                <div class="event-body">
+
+                    <div class="event-date">
+                        SEP 10, 2026
+                    </div>
+
+                    <h3>
+                        Art & Design Expo
+                    </h3>
+
+                    <p>
+                        Discover contemporary art and
+                        innovative design.
+                    </p>
+
+                    <div class="event-footer">
+
+                        <span>
+                            📍 London, UK
+                        </span>
+
+                        <span class="event-price">
+                            $99
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="btn btn-primary"
+                        style="width:100%;margin-top:18px"
+                        onclick="openEvent(
+                            'Art & Design Expo',
+                            'September 10, 2026',
+                            'London, UK',
+                            '$99'
+                        )">
+
+                        View Event
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+EVENT DETAILS
+===================================================== -->
+
+<section id="details" class="page">
+
+    <div class="page-header">
+
+        <h1 id="detailName">
+            AI & Future Tech Conference
+        </h1>
+
+        <p>
+            Reserve your place today.
+        </p>
+
+    </div>
+
+
+    <div class="details-layout">
+
+        <div class="details-main">
+
+            <h2 id="mainDetailName">
+                AI & Future Tech Conference
+            </h2>
+
+            <p>
+                Join technology leaders, developers,
+                entrepreneurs and innovators for an
+                unforgettable experience exploring the
+                future of technology.
+            </p>
+
+            <p>
+                Meet industry professionals, discover
+                emerging technologies and build valuable
+                connections.
+            </p>
+
+
+            <div class="event-meta">
+
+                <div class="meta">
+
+                    📅
+
+                    <strong>Date</strong>
+
+                    <span id="detailDate">
+                        June 25, 2026
+                    </span>
+
+                </div>
+
+
+                <div class="meta">
+
+                    📍
+
+                    <strong>Location</strong>
+
+                    <span id="detailLocation">
+                        Boston, USA
+                    </span>
+
+                </div>
+
+
+                <div class="meta">
+
+                    ⏰
+
+                    <strong>Time</strong>
+
+                    <span>
+                        9:00 AM – 6:00 PM
+                    </span>
+
+                </div>
+
+
+                <div class="meta">
+
+                    👥
+
+                    <strong>Attendees</strong>
+
+                    <span>
+                        1,200+ expected
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="register-card">
+
+            <h2>
+                Register for Event
+            </h2>
+
+            <form onsubmit="registerForEvent(event)">
+
+                <div class="form-group">
+
+                    <label>
+                        Full Name
+                    </label>
+
+                    <input
+                        class="form-control"
+                        id="attendeeName"
+                        required
+                        placeholder="Your full name">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Email Address
+                    </label>
+
+                    <input
+                        class="form-control"
+                        id="attendeeEmail"
+                        type="email"
+                        required
+                        placeholder="you@example.com">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Phone Number
+                    </label>
+
+                    <input
+                        class="form-control"
+                        id="attendeePhone"
+                        required
+                        placeholder="+234...">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Ticket Type
+                    </label>
+
+                    <select
+                        class="form-control"
+                        id="ticketType">
+
+                        <option>
+                            General Access
+                        </option>
+
+                        <option>
+                            VIP
+                        </option>
+
+                        <option>
+                            VVIP
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    class="btn btn-primary"
+                    type="submit">
+
+                    Register Now
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+LOGIN
+===================================================== -->
+
+<section id="login" class="page">
+
+    <div class="auth-page">
+
+        <div class="auth-box">
+
+            <div class="auth-logo">
+
+                <div class="logo">
+                    <div class="logo-icon">▣</div>
+                    Event<span>ra</span>
+                </div>
+
+            </div>
+
+            <h1>
+                Welcome Back
+            </h1>
+
+            <p class="auth-subtitle">
+                Sign in to manage your events and tickets.
+            </p>
+
+
+            <form onsubmit="login(event)">
+
+                <div class="form-group">
+
+                    <label>
+                        Email Address
+                    </label>
+
+                    <input
+                        id="loginEmail"
+                        class="form-control"
+                        type="email"
+                        required
+                        placeholder="you@example.com">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Password
+                    </label>
+
+                    <input
+                        id="loginPassword"
+                        class="form-control"
+                        type="password"
+                        required
+                        placeholder="Enter password">
+
+                </div>
+
+
+                <button
+                    class="btn btn-primary"
+                    style="width:100%"
+                    type="submit">
+
+                    Sign In
+
+                </button>
+
+            </form>
+
+
+            <div class="auth-switch">
+
+                Don't have an account?
+
+                <button onclick="showPage('register')">
+                    Create one
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+REGISTER
+===================================================== -->
+
+<section id="register" class="page">
+
+    <div class="auth-page">
+
+        <div class="auth-box">
+
+            <div class="auth-logo">
+
+                <div class="logo">
+                    <div class="logo-icon">▣</div>
+                    Event<span>ra</span>
+                </div>
+
+            </div>
+
+            <h1>
+                Create Your Account
+            </h1>
+
+            <p class="auth-subtitle">
+                Join Eventra and start discovering amazing events.
+            </p>
+
+
+            <form onsubmit="createAccount(event)">
+
+                <div class="form-group">
+
+                    <label>
+                        Full Name
+                    </label>
+
+                    <input
+                        id="registerName"
+                        class="form-control"
+                        required
+                        placeholder="Your name">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Email Address
+                    </label>
+
+                    <input
+                        id="registerEmail"
+                        class="form-control"
+                        type="email"
+                        required
+                        placeholder="you@example.com">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Password
+                    </label>
+
+                    <input
+                        id="registerPassword"
+                        class="form-control"
+                        type="password"
+                        minlength="6"
+                        required
+                        placeholder="At least 6 characters">
+
+                </div>
+
+
+                <button
+                    class="btn btn-primary"
+                    style="width:100%"
+                    type="submit">
+
+                    Create Account
+
+                </button>
+
+            </form>
+
+
+            <div class="auth-switch">
+
+                Already have an account?
+
+                <button onclick="showPage('login')">
+                    Sign in
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+MY TICKET
+===================================================== -->
+
+<section id="ticket" class="page">
+
+    <div class="page-header">
+
+        <h1>
+            My Ticket
+        </h1>
+
+        <p>
+            Your digital event pass.
+        </p>
+
+    </div>
+
+
+    <div class="ticket-container">
+
+        <div class="ticket">
+
+            <div class="ticket-top">
+
+                <div class="ticket-brand">
+                    Eventra
+                </div>
+
+                <div class="ticket-status">
+                    CONFIRMED
+                </div>
+
+            </div>
+
+
+            <div class="ticket-body">
+
+                <h2 id="ticketEventName">
+                    AI & Future Tech Conference
+                </h2>
+
+
+                <div class="ticket-grid">
+
+                    <div class="ticket-detail">
+
+                        <small>
+                            ATTENDEE
+                        </small>
+
+                        <strong id="ticketAttendee">
+                            Guest Attendee
+                        </strong>
+
+                    </div>
+
+
+                    <div class="ticket-detail">
+
+                        <small>
+                            TICKET TYPE
+                        </small>
+
+                        <strong id="ticketTicketType">
+                            General Access
+                        </strong>
+
+                    </div>
+
+
+                    <div class="ticket-detail">
+
+                        <small>
+                            DATE
+                        </small>
+
+                        <strong>
+                            June 25, 2026
+                        </strong>
+
+                    </div>
+
+
+                    <div class="ticket-detail">
+
+                        <small>
+                            LOCATION
+                        </small>
+
+                        <strong>
+                            Boston, USA
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="qr"></div>
+
+
+                <p class="ticket-note">
+                    Present this ticket at the entrance
+                    for fast check-in.
+                </p>
+
+                <p
+                    class="ticket-note"
+                    style="margin-top:8px">
+
+                    Ticket ID:
+                    <strong id="ticketId">
+                        EVT-928351
+                    </strong>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+HOST DASHBOARD
+===================================================== -->
+
+<section id="dashboard" class="page">
+
+    <div class="page-header">
+
+        <h1>
+            Host Dashboard
+        </h1>
+
+        <p>
+            Manage your events and monitor attendance.
+        </p>
+
+    </div>
+
+
+    <div class="dashboard">
+
+        <div class="dashboard-top">
+
+            <h2>
+                Overview
+            </h2>
+
+            <button
+                class="btn btn-primary"
+                onclick="createDemoEvent()">
+
+                + Create Event
+
+            </button>
+
+        </div>
+
+
+        <div class="dashboard-cards">
+
+            <div class="d-card primary-card">
+
+                <small>
+                    TOTAL EVENTS
+                </small>
+
+                <strong>
+                    12
+                </strong>
+
+            </div>
+
+
+            <div class="d-card">
+
+                <small>
+                    TOTAL ATTENDEES
+                </small>
+
+                <strong id="totalAttendees">
+                    3,245
+                </strong>
+
+            </div>
+
+
+            <div class="d-card">
+
+                <small>
+                    REVENUE
+                </small>
+
+                <strong>
+                    $56,780
+                </strong>
+
+            </div>
+
+
+            <div class="d-card">
+
+                <small>
+                    CHECK-IN RATE
+                </small>
+
+                <strong>
+                    92%
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-content">
+
+            <div class="dashboard-panel">
+
+                <h3>
+                    Recent Events
+                </h3>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                EVENT
+                            </th>
+
+                            <th>
+                                ATTENDEES
+                            </th>
+
+                            <th>
+                                STATUS
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>
+                                Global Tech Summit
+                            </td>
+
+                            <td>
+                                1,256 / 1,500
+                            </td>
+
+                            <td class="status">
+                                84%
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+                                Entrepreneur Summit
+                            </td>
+
+                            <td>
+                                845 / 1,000
+                            </td>
+
+                            <td class="status">
+                                85%
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+                                AI Workshop
+                            </td>
+
+                            <td>
+                                320 / 400
+                            </td>
+
+                            <td class="status">
+                                80%
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="dashboard-panel">
+
+                <h3>
+                    Attendance
+                </h3>
+
+                <p style="color:var(--muted)">
+                    Current attendance
+                </p>
+
+                <h2 style="margin-top:10px">
+                    78%
+                </h2>
+
+                <div class="progress">
+
+                    <div class="progress-bar"></div>
+
+                </div>
+
+                <p style="color:var(--muted);font-size:13px">
+                    2,530 attendees checked in
+                </p>
+
+                <button
+                    class="btn btn-primary"
+                    style="width:100%;margin-top:20px"
+                    onclick="showPage('checkin')">
+
+                    Open Check-In
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+CHECK IN
+===================================================== -->
+
+<section id="checkin" class="page">
+
+    <div class="page-header">
+
+        <h1>
+            Event Check-In
+        </h1>
+
+        <p>
+            Scan or verify attendee tickets quickly.
+        </p>
+
+    </div>
+
+
+    <div class="checkin">
+
+        <div class="checkin-box">
+
+            <h2>
+                Scan Attendee Ticket
+            </h2>
+
+            <p style="color:var(--muted);margin-top:8px">
+                Position the QR code inside the scanner.
+            </p>
+
+
+            <div class="scanner">
+
+                <div class="scanner-icon">
+                    ▣
+                </div>
+
+                <strong>
+                    QR Scanner Ready
+                </strong>
+
+                <span style="color:var(--muted);font-size:13px;margin-top:7px">
+                    Camera access would be connected here
+                </span>
+
+            </div>
+
+
+            <div
+                class="checkin-result"
+                id="checkinResult">
+
+                ✓ Check-In Successful!
+
+                <br>
+
+                <small>
+                    Olivia Johnson has been checked in.
+                </small>
+
+            </div>
+
+
+            <button
+                class="btn btn-primary"
+                style="width:100%"
+                onclick="simulateCheckin()">
+
+                ✓ Simulate QR Scan
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+PROFILE
+===================================================== -->
+
+<section id="profile" class="page">
+
+    <div class="page-header">
+
+        <h1>
+            My Profile
+        </h1>
+
+        <p>
+            Manage your Eventra account.
+        </p>
+
+    </div>
+
+
+    <div class="profile">
+
+        <div class="profile-card">
+
+            <div class="profile-header">
+
+                <div
+                    class="profile-avatar"
+                    id="profileAvatar">
+                    U
+                </div>
+
+                <div>
+
+                    <h2 id="profileName">
+                        Eventra User
+                    </h2>
+
+                    <p
+                        id="profileEmail"
+                        style="color:var(--muted);margin-top:5px">
+                        user@example.com
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="btn btn-outline"
+                onclick="logout()">
+
+                Log Out
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+TOAST
+===================================================== -->
+
+<div
+    class="toast"
+    id="toast">
+</div>
+
+
+<!-- =====================================================
+JAVASCRIPT
+===================================================== -->
+
+<script>
+
+/* ================= PAGE NAVIGATION ================= */
+
+function showPage(page){
+
+    document
+        .querySelectorAll(".page")
+        .forEach(p=>{
+            p.classList.remove("active");
+        });
+
+    const target=document.getElementById(page);
+
+    if(target){
+        target.classList.add("active");
+    }
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+    document
+        .getElementById("navLinks")
+        .classList.remove("show");
+}
+
+
+/* ================= MOBILE MENU ================= */
+
+function toggleMenu(){
+
+    document
+        .getElementById("navLinks")
+        .classList.toggle("show");
+
+}
+
+
+/* ================= TOAST ================= */
+
+function toast(message){
+
+    const box=document.getElementById("toast");
+
+    box.textContent=message;
+
+    box.classList.add("show");
+
+    setTimeout(()=>{
+        box.classList.remove("show");
+    },3000);
+
+}
+
+
+/* ================= EVENT DETAILS ================= */
+
+let selectedEvent={
+    name:"AI & Future Tech Conference",
+    date:"June 25, 2026",
+    location:"Boston, USA",
+    price:"$199"
+};
+
+
+function openEvent(name,date,location,price){
+
+    selectedEvent={
+        name,
+        date,
+        location,
+        price
+    };
+
+    document.getElementById("detailName")
+        .textContent=name;
+
+    document.getElementById("mainDetailName")
+        .textContent=name;
+
+    document.getElementById("detailDate")
+        .textContent=date;
+
+    document.getElementById("detailLocation")
+        .textContent=location;
+
+    document.getElementById("ticketEventName")
+        .textContent=name;
+
+    showPage("details");
+}
+
+
+/* ================= EVENT SEARCH ================= */
+
+function searchEvents(){
+
+    const value=
+        document
+        .getElementById("eventSearch")
+        .value
+        .toLowerCase();
+
+    document
+        .querySelectorAll(".event-card")
+        .forEach(card=>{
+
+            const text=
+                card.textContent.toLowerCase();
+
+            card.style.display=
+                text.includes(value)
+                ? "block"
+                : "none";
+
+        });
+
+}
+
+
+/* ================= CATEGORY FILTER ================= */
+
+function filterCategory(category){
+
+    document
+        .querySelectorAll(".event-card")
+        .forEach(card=>{
+
+            if(
+                category==="all" ||
+                card.dataset.category===category
+            ){
+
+                card.style.display="block";
+
+            }else{
+
+                card.style.display="none";
+
+            }
+
+        });
+
+}
+
+
+/* ================= FAVORITES ================= */
+
+function favoriteEvent(button){
+
+    button.classList.toggle("active");
+
+    if(button.classList.contains("active")){
+
+        button.textContent="♥";
+
+        toast("Event added to favorites.");
+
+    }else{
+
+        button.textContent="♡";
+
+        toast("Event removed from favorites.");
+
+    }
+
+}
+
+
+/* ================= ACCOUNT CREATION ================= */
+
+function createAccount(event){
+
+    event.preventDefault();
+
+    const name=
+        document.getElementById("registerName").value;
+
+    const email=
+        document.getElementById("registerEmail").value;
+
+    const password=
+        document.getElementById("registerPassword").value;
+
+
+    const account={
+        name,
+        email,
+        password
+    };
+
+
+    localStorage.setItem(
+        "eventraAccount",
+        JSON.stringify(account)
+    );
+
+
+    localStorage.setItem(
+        "eventraLoggedIn",
+        "true"
+    );
+
+
+    updateUserInterface();
+
+    toast("Account created successfully!");
+
+    showPage("home");
+
+}
+
+
+/* ================= LOGIN ================= */
+
+function login(event){
+
+    event.preventDefault();
+
+    const email=
+        document.getElementById("loginEmail").value;
+
+    const password=
+        document.getElementById("loginPassword").value;
+
+
+    const saved=
+        localStorage.getItem("eventraAccount");
+
+
+    if(!saved){
+
+        toast("No account found. Please create an account.");
+
+        return;
+
+    }
+
+
+    const account=
+        JSON.parse(saved);
+
+
+    if(
+        email===account.email &&
+        password===account.password
+    ){
+
+        localStorage.setItem(
+            "eventraLoggedIn",
+            "true"
+        );
+
+        updateUserInterface();
+
+        toast("Welcome back, "+account.name+"!");
+
+        showPage("home");
+
+    }else{
+
+        toast("Incorrect email or password.");
+
+    }
+
+}
+
+
+/* ================= LOGOUT ================= */
+
+function logout(){
+
+    localStorage.setItem(
+        "eventraLoggedIn",
+        "false"
+    );
+
+    updateUserInterface();
+
+    toast("You have been logged out.");
+
+    showPage("home");
+
+}
+
+
+/* ================= USER INTERFACE ================= */
+
+function updateUserInterface(){
+
+    const saved=
+        localStorage.getItem("eventraAccount");
+
+    const loggedIn=
+        localStorage.getItem("eventraLoggedIn")==="true";
+
+
+    const login=
+        document.getElementById("navLogin");
+
+    const start=
+        document.getElementById("navStart");
+
+    const profile=
+        document.getElementById("profileButton");
+
+
+    if(loggedIn && saved){
+
+        const account=
+            JSON.parse(saved);
+
+        login.style.display="none";
+
+        start.style.display="none";
+
+        profile.style.display="flex";
+
+        profile.textContent=
+            account.name
+            .charAt(0)
+            .toUpperCase();
+
+
+        document.getElementById("profileName")
+            .textContent=account.name;
+
+        document.getElementById("profileEmail")
+            .textContent=account.email;
+
+        document.getElementById("profileAvatar")
+            .textContent=
+            account.name
+            .charAt(0)
+            .toUpperCase();
+
+    }else{
+
+        login.style.display="block";
+
+        start.style.display="block";
+
+        profile.style.display="none";
+
+    }
+
+}
+
+
+/* ================= EVENT REGISTRATION ================= */
+
+function registerForEvent(event){
+
+    event.preventDefault();
+
+
+    const name=
+        document.getElementById("attendeeName").value;
+
+    const email=
+        document.getElementById("attendeeEmail").value;
+
+    const phone=
+        document.getElementById("attendeePhone").value;
+
+    const ticketType=
+        document.getElementById("ticketType").value;
+
+
+    if(
+        localStorage.getItem("eventraLoggedIn")!=="true"
+    ){
+
+        toast("Please create an account or log in first.");
+
+        showPage("login");
+
+        return;
+
+    }
+
+
+    document.getElementById("ticketAttendee")
+        .textContent=name;
+
+    document.getElementById("ticketTicketType")
+        .textContent=ticketType;
+
+    document.getElementById("ticketEventName")
+        .textContent=selectedEvent.name;
+
+
+    const ticketID=
+        "EVT-"+Math.floor(
+            100000+Math.random()*900000
+        );
+
+
+    document.getElementById("ticketId")
+        .textContent=ticketID;
+
+
+    const ticketData={
+        event:selectedEvent.name,
+        date:selectedEvent.date,
+        location:selectedEvent.location,
+        name,
+        email,
+        phone,
+        ticketType,
+        ticketID
+    };
+
+
+    localStorage.setItem(
+        "eventraTicket",
+        JSON.stringify(ticketData)
+    );
+
+
+    toast(
+        "Registration successful! Your ticket is ready."
+    );
+
+
+    showPage("ticket");
+
+}
+
+
+/* ================= LOAD TICKET ================= */
+
+function loadTicket(){
+
+    const saved=
+        localStorage.getItem("eventraTicket");
+
+    if(!saved)return;
+
+    const ticket=
+        JSON.parse(saved);
+
+
+    document.getElementById("ticketEventName")
+        .textContent=ticket.event;
+
+    document.getElementById("ticketAttendee")
+        .textContent=ticket.name;
+
+    document.getElementById("ticketTicketType")
+        .textContent=ticket.ticketType;
+
+    document.getElementById("ticketId")
+        .textContent=ticket.ticketID;
+
+}
+
+
+/* ================= CHECK IN ================= */
+
+function simulateCheckin(){
+
+    const result=
+        document.getElementById("checkinResult");
+
+    result.style.display="block";
+
+    toast("Attendee checked in successfully!");
+
+}
+
+
+/* ================= CREATE DEMO EVENT ================= */
+
+function createDemoEvent(){
+
+    toast(
+        "Create Event opened — connect this to your backend to publish real events."
+    );
+
+}
+
+
+/* ================= START ================= */
+
+window.addEventListener("load",()=>{
+
+    updateUserInterface();
+
+    loadTicket();
+
+});
+
+</script>
+
+</body>
+</html>
